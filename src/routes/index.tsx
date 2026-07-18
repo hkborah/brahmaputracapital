@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
         content:
           "Assam's first direct-equity platform for revenue-generating MSMEs. Vetted deal flow for HNIs and family offices; institutional growth equity for MSMEs.",
       },
-      { property: "og:title", content: "Brahmaputra Capital — Direct Equity for Assam's MSMEs" },
+      { property: "og:title", content: "Brahmaputra Capital — Connecting Local Capital to Local Enterprise" },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],

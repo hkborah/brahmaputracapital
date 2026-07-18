@@ -64,22 +64,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Brahmaputra Capital — Direct Equity for Assam's MSMEs" },
+      { title: "Brahmaputra Capital — Connecting Local Capital to Local Enterprise" },
       {
         name: "description",
         content:
-          "Assam's first direct-equity platform for revenue-generating MSMEs. Connecting local capital to local enterprise with national-calibre governance.",
+          "Assam's first direct-equity platform for revenue-generating MSMEs. Vetted deal flow for HNIs and family offices; institutional growth equity for MSMEs.",
       },
       { name: "author", content: "Brahmaputra Capital" },
       { property: "og:site_name", content: "Brahmaputra Capital" },
-      { property: "og:title", content: "Brahmaputra Capital — Direct Equity for Assam's MSMEs" },
+      { property: "og:title", content: "Brahmaputra Capital — Connecting Local Capital to Local Enterprise" },
       {
         property: "og:description",
         content:
-          "Connecting local capital to local enterprise. Institutional rigour, local roots.",
+          "Assam's first direct-equity platform for revenue-generating MSMEs. Vetted deal flow for HNIs and family offices; institutional growth equity for MSMEs.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Brahmaputra Capital — Connecting Local Capital to Local Enterprise" },
+      { name: "twitter:description", content: "Assam's first direct-equity platform for revenue-generating MSMEs. Vetted deal flow for HNIs and family offices; institutional growth equity for MSMEs." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6e71dfc0-881a-4a8f-b713-9ccfcf49e37e/id-preview-1ddabaf6--e1dd8eb3-9bad-4dcf-b407-ecd9313eaf5f.lovable.app-1784396397593.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6e71dfc0-881a-4a8f-b713-9ccfcf49e37e/id-preview-1ddabaf6--e1dd8eb3-9bad-4dcf-b407-ecd9313eaf5f.lovable.app-1784396397593.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
