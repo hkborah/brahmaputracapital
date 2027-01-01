@@ -74,7 +74,7 @@ export function InvestorEoiForm() {
     } catch (error) {
       console.error(error);
       setSubmitError(
-        "We could not register your interest. Please try again or email hello@brahmaputracapital.in.",
+        "We could not register your interest. Please try again or email info@brahmaputracapital.com.",
       );
     }
   });

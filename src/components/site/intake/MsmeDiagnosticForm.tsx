@@ -104,7 +104,7 @@ export function MsmeDiagnosticForm() {
     } catch (error) {
       console.error(error);
       setSubmitError(
-        "We could not log your application. Please try again or email hello@brahmaputracapital.in.",
+        "We could not log your application. Please try again or email info@brahmaputracapital.com.",
       );
     }
   });

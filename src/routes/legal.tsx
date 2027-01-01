@@ -59,8 +59,14 @@ function LegalPage() {
               transaction or comply with law.
             </p>
             <p>
-              Users may request access, correction or deletion of their personal data by writing to
-              privacy@brahmaputracapital.in.
+              Users may request access, correction or deletion of their personal data by writing to{" "}
+              <a
+                href="mailto:info@brahmaputracapital.com"
+                className="text-admiral transition-colors hover:text-gold"
+              >
+                info@brahmaputracapital.com
+              </a>
+              .
             </p>
           </Block>
 

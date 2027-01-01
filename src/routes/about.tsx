@@ -124,7 +124,12 @@ function AboutPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-5 w-5 text-gold" />
-                hello@brahmaputracapital.in
+                <a
+                  href="mailto:info@brahmaputracapital.com"
+                  className="transition-colors hover:text-gold"
+                >
+                  info@brahmaputracapital.com
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-5 w-5 text-gold" />
