@@ -5,13 +5,13 @@ import { PageHero } from "@/components/site/PageHero";
 export const Route = createFileRoute("/legal")({
   head: () => ({
     meta: [
-      { title: "Legal & Compliance — Brahmaputra Capital" },
+      { title: "Legal & Compliance - Brahmaputra Capital" },
       {
         name: "description",
         content:
           "Private placement compliance, SEBI disclaimer, privacy policy, terms of service and data protection policy for Brahmaputra Capital.",
       },
-      { property: "og:title", content: "Legal & Compliance — Brahmaputra Capital" },
+      { property: "og:title", content: "Legal & Compliance - Brahmaputra Capital" },
       { property: "og:url", content: "/legal" },
     ],
     links: [{ rel: "canonical", href: "/legal" }],
@@ -52,7 +52,7 @@ function LegalPage() {
 
           <Block title="Privacy Policy">
             <p>
-              We collect personal and business information solely to provide our services —
+              We collect personal and business information solely to provide our services -
               including capital diagnostics, mandate registration, diligence, and offline
               engagement. We do not sell personal data to third parties. Information may be shared
               with counterparties, advisors and regulators strictly as required to complete a

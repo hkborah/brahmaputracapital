@@ -6,13 +6,13 @@ import { EVENTS, FEATURED, POSTS } from "@/lib/content";
 export const Route = createFileRoute("/resources")({
   head: () => ({
     meta: [
-      { title: "Resources — Brahmaputra Capital" },
+      { title: "Resources - Brahmaputra Capital" },
       {
         name: "description",
         content:
           "Debt readiness checklist, working capital primer, structured credit explainer and the quarterly State of Assam MSME Report.",
       },
-      { property: "og:title", content: "Resources — Brahmaputra Capital" },
+      { property: "og:title", content: "Resources - Brahmaputra Capital" },
       { property: "og:url", content: "/resources" },
     ],
     links: [{ rel: "canonical", href: "/resources" }],

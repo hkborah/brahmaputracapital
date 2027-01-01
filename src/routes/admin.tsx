@@ -9,7 +9,7 @@ import { getAdminDashboard } from "@/lib/admin.functions";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin — Brahmaputra Capital" },
+      { title: "Admin - Brahmaputra Capital" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -69,7 +69,7 @@ const INVESTOR_COLUMNS: Array<{ key: string; label: string }> = [
 ];
 
 function formatValue(key: string, value: AdminRow[string]): string {
-  if (value === null || value === "") return "—";
+  if (value === null || value === "") return "-";
   if (key === "created_at") {
     const date = new Date(String(value));
     if (!Number.isNaN(date.getTime())) {

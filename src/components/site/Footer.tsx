@@ -26,13 +26,13 @@ export function Footer() {
               regulations.
             </p>
             <div className="mt-6 flex items-center gap-4">
-              <span title="LinkedIn — coming soon" className="text-white/60">
+              <span title="LinkedIn - coming soon" className="text-white/60">
                 <Linkedin className="h-5 w-5" />
               </span>
-              <span title="Twitter — coming soon" className="text-white/60">
+              <span title="Twitter - coming soon" className="text-white/60">
                 <Twitter className="h-5 w-5" />
               </span>
-              <span title="YouTube — coming soon" className="text-white/60">
+              <span title="YouTube - coming soon" className="text-white/60">
                 <Youtube className="h-5 w-5" />
               </span>
             </div>

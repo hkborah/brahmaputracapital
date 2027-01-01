@@ -143,7 +143,7 @@ export const INVESTOR_PROTOCOL = [
   {
     index: "03",
     title: "Private Mandate Note",
-    body: "Relevant opportunities are shared privately by email or in person — never on a public page.",
+    body: "Relevant opportunities are shared privately by email or in person - never on a public page.",
   },
   {
     index: "04",
@@ -192,7 +192,7 @@ export const PILLARS: Pillar[] = [
     title: "Debt & Capital Structuring",
     short:
       "The right instrument, tenor and collateral structure matched to the business's cash flows.",
-    long: "Working capital, term loans, structured debt and private growth capital are structured around receivable cycles, capex plans and repayment capacity — not a one-size-fits-all product.",
+    long: "Working capital, term loans, structured debt and private growth capital are structured around receivable cycles, capex plans and repayment capacity - not a one-size-fits-all product.",
   },
   {
     icon: FileText,
@@ -250,7 +250,7 @@ export const FEATURED: FeaturedResource[] = [
 
 export const POSTS = [
   {
-    title: "Why the Missing Middle Persists — and How We Fix It",
+    title: "Why the Missing Middle Persists - and How We Fix It",
     excerpt: "Structural drivers behind Assam's 0.3% conversion rate from micro to medium.",
     date: "Nov 2026",
   },

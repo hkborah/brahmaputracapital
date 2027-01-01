@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Shared option lists — used by both the forms and the server validators.
+// Shared option lists - used by both the forms and the server validators.
 export const FUNDING_TYPES = [
   "Working Capital",
   "Term Loan / CapEx",

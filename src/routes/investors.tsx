@@ -6,13 +6,13 @@ import { INVESTOR_PROTOCOL } from "@/lib/content";
 export const Route = createFileRoute("/investors")({
   head: () => ({
     meta: [
-      { title: "Investor Desk — Offline Private Desk | Brahmaputra Capital" },
+      { title: "Investor Desk - Offline Private Desk | Brahmaputra Capital" },
       {
         name: "description",
         content:
           "An offline Expression of Interest desk for HNIs, family offices, and investors interested in private businesses and assets. No public listings or online subscriptions.",
       },
-      { property: "og:title", content: "Investor Desk — Brahmaputra Capital" },
+      { property: "og:title", content: "Investor Desk - Brahmaputra Capital" },
       { property: "og:url", content: "/investors" },
     ],
     links: [{ rel: "canonical", href: "/investors" }],

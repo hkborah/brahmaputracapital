@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 
-const SITE_TITLE = "Brahmaputra Capital — Private Capital for Assam's Operating Businesses";
+const SITE_TITLE = "Brahmaputra Capital - Private Capital for Assam's Operating Businesses";
 const SITE_DESCRIPTION =
   "Structured debt, working capital and private growth capital for Assam's operating businesses. A private, offline capital desk for MSMEs and investors.";
 

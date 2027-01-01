@@ -1,6 +1,6 @@
 import { createClient } from "@libsql/client/web";
 
-// Edge-compatible libSQL client only (HTTP/Web entrypoint — never the Node
+// Edge-compatible libSQL client only (HTTP/Web entrypoint - never the Node
 // native build). Lazily created so env vars are read at request time.
 let db: ReturnType<typeof createClient> | undefined;
 let schemaPromise: Promise<void> | undefined;

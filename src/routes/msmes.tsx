@@ -7,13 +7,13 @@ import { CAPITAL_SOLUTIONS, MSME_ELIGIBILITY } from "@/lib/content";
 export const Route = createFileRoute("/msmes")({
   head: () => ({
     meta: [
-      { title: "Business Loans & Structured Debt — Brahmaputra Capital" },
+      { title: "Business Loans & Structured Debt - Brahmaputra Capital" },
       {
         name: "description",
         content:
           "Business loans, working capital, term loans, structured debt and private growth capital for operating MSMEs in Assam. Start a three-step capital diagnostic.",
       },
-      { property: "og:title", content: "Capital for Businesses — Brahmaputra Capital" },
+      { property: "og:title", content: "Capital for Businesses - Brahmaputra Capital" },
       { property: "og:url", content: "/msmes" },
     ],
     links: [{ rel: "canonical", href: "/msmes" }],
@@ -28,7 +28,7 @@ function MSMEsPage() {
         eyebrow="Capital for Businesses"
         title="Business Loans, Working Capital & Structured Debt."
         accent="Private Capital for Operating MSMEs."
-        subtitle="From business loans and working capital to term loans, structured debt and private growth capital — tell us what the business needs. A partner reviews every diagnostic within 48 business hours."
+        subtitle="From business loans and working capital to term loans, structured debt and private growth capital - tell us what the business needs. A partner reviews every diagnostic within 48 business hours."
         cta={
           <a href="#diagnostic" className="btn-gold">
             Start Capital Diagnostic <ArrowRight className="h-4 w-4" />

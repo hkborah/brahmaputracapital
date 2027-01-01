@@ -5,13 +5,13 @@ import { CASES, PEOPLE, PILLARS } from "@/lib/content";
 export const Route = createFileRoute("/engine")({
   head: () => ({
     meta: [
-      { title: "The Engine — Structured Underwriting Desk | Brahmaputra Capital" },
+      { title: "The Engine - Structured Underwriting Desk | Brahmaputra Capital" },
       {
         name: "description",
         content:
           "Credit, diligence and operating specialists supporting businesses through underwriting, structuring and post-disbursement reporting.",
       },
-      { property: "og:title", content: "The Engine — Brahmaputra Capital" },
+      { property: "og:title", content: "The Engine - Brahmaputra Capital" },
       { property: "og:url", content: "/engine" },
     ],
     links: [{ rel: "canonical", href: "/engine" }],

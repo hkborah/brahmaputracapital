@@ -6,13 +6,13 @@ import { PEOPLE } from "@/lib/content";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Brahmaputra Capital" },
+      { title: "About - Brahmaputra Capital" },
       {
         name: "description",
         content:
           "Building Assam's future, one operating business at a time. A Guwahati-based private capital desk with institutional rigour and local roots.",
       },
-      { property: "og:title", content: "About — Brahmaputra Capital" },
+      { property: "og:title", content: "About - Brahmaputra Capital" },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -55,7 +55,7 @@ function AboutPage() {
                 businesses and Assam has capital. The two rarely meet.
               </p>
               <p>
-                We built an institutional-grade private capital desk to bridge that gap — combining
+                We built an institutional-grade private capital desk to bridge that gap - combining
                 metro-standard diligence with an operator's obsession with post-close execution. We
                 don't pool funds. We don't take custody. We connect, diligence, structure, and roll
                 up our sleeves.
@@ -114,7 +114,7 @@ function AboutPage() {
             <p className="eyebrow mb-4">Contact</p>
             <h2 className="!text-gold">Let's Talk.</h2>
             <p className="mt-5 max-w-md text-white/75">
-              Founders, investors, and partners — start with the relevant desk and a senior partner
+              Founders, investors, and partners - start with the relevant desk and a senior partner
               will respond within 24–48 business hours.
             </p>
             <ul className="mt-8 space-y-4 text-white/85">

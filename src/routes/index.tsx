@@ -7,7 +7,7 @@ import { PILLARS, PROBLEMS, PROCESS_STEPS } from "@/lib/content";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Brahmaputra Capital — Structured Debt & Private Capital for Operating MSMEs" },
+      { title: "Brahmaputra Capital - Structured Debt & Private Capital for Operating MSMEs" },
       {
         name: "description",
         content:
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Brahmaputra Capital — Structured Debt & Private Capital for Operating MSMEs",
+        content: "Brahmaputra Capital - Structured Debt & Private Capital for Operating MSMEs",
       },
       { property: "og:url", content: "/" },
     ],
@@ -208,7 +208,7 @@ function Home() {
             <h2 className="!text-gold">The Missing Middle</h2>
             <p className="mt-5 text-lg text-white/75">
               Assam has over 3.5 lakh registered MSMEs. Only 0.3% ever become medium enterprises.
-              The gap isn't ambition — it's access.
+              The gap isn't ambition - it's access.
             </p>
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
