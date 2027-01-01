@@ -1,12 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, BookOpen, FileText, BarChart3, Calendar, ArrowRight } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
+import { EVENTS, FEATURED, POSTS } from "@/lib/content";
 
 export const Route = createFileRoute("/resources")({
   head: () => ({
     meta: [
-      { title: "Resources — Playbooks, Guides & Insights | Brahmaputra Capital" },
-      { name: "description", content: "The MSME Governance Playbook, equity diligence guide, CCPS explainer, and the quarterly State of Assam MSME Report." },
+      { title: "Resources — Brahmaputra Capital" },
+      {
+        name: "description",
+        content:
+          "Debt readiness checklist, working capital primer, structured credit explainer and the quarterly State of Assam MSME Report.",
+      },
       { property: "og:title", content: "Resources — Brahmaputra Capital" },
       { property: "og:url", content: "/resources" },
     ],
@@ -15,94 +20,79 @@ export const Route = createFileRoute("/resources")({
   component: ResourcesPage,
 });
 
-const FEATURED = [
-  { icon: BookOpen, title: "The MSME Governance Playbook", body: "A practical guide to audit, board and MIS discipline for growing companies.", cta: "Download PDF" },
-  { icon: FileText, title: "How to Prepare for Equity Diligence", body: "Everything founders need to know before entering a diligence process.", cta: "Read Guide" },
-  { icon: BarChart3, title: "Understanding CCPS", body: "Compulsorily Convertible Preference Shares explained for founders and investors.", cta: "Read Explainer" },
-  { icon: BarChart3, title: "State of Assam MSME Report", body: "Quarterly data on registrations, funding, and sectoral velocity.", cta: "Download Q3 2026" },
-];
-
-const POSTS = [
-  { title: "Why the Missing Middle Persists — and How We Fix It", excerpt: "Structural drivers behind Assam's 0.3% conversion rate from micro to medium.", date: "Nov 2026" },
-  { title: "Governance is the Real Alpha", excerpt: "Why post-investment discipline delivers more return than entry valuation.", date: "Oct 2026" },
-  { title: "Deploying AI Inside a Family-Run Business", excerpt: "A field note from a portfolio company's twelve-month automation journey.", date: "Sep 2026" },
-];
-
-const EVENTS = [
-  { d: "12", m: "Dec", title: "Guwahati Pitch Day · Winter Cohort", loc: "Hotel Radisson Blu, Guwahati" },
-  { d: "22", m: "Jan", title: "Family Office Roundtable", loc: "Private · By invitation" },
-  { d: "08", m: "Feb", title: "Founder Fundamentals · Diligence Ready", loc: "Virtual · 3:00 PM IST" },
-];
-
 function ResourcesPage() {
   return (
     <>
       <PageHero
         eyebrow="Resources"
-        title="Resources for Growth."
-        accent="Knowledge. Tools. Insights."
+        title="Private Capital Resources."
+        accent="Knowledge. Discipline. Diligence."
       />
 
-      <section className="bg-offwhite py-24">
+      <section className="border-b border-line py-16">
         <div className="container-x">
-          <div className="max-w-3xl">
-            <p className="eyebrow mb-4">Featured</p>
-            <h2>Playbooks & Guides</h2>
+          <div className="max-w-2xl">
+            <p className="eyebrow">Featured</p>
+            <h2 className="mt-3">Playbooks & Guides</h2>
+            <p className="mt-4 text-sm text-muted">
+              Resources are shared privately with registered businesses and mandates on request.
+            </p>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {FEATURED.map((f) => (
-              <div key={f.title} className="card-light flex flex-col">
-                <f.icon className="h-8 w-8 text-gold" />
-                <h3 className="mt-5 !text-xl">{f.title}</h3>
-                <p className="mt-3 text-muted-foreground text-sm flex-1">{f.body}</p>
-                <a href="#" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-admiral hover:text-gold transition-colors">
-                  <Download className="h-4 w-4" /> {f.cta}
-                </a>
+          <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-2">
+            {FEATURED.map((resource) => (
+              <div key={resource.title} className="flex flex-col bg-canvas p-6">
+                <resource.icon className="h-6 w-6 text-accent" />
+                <h3 className="mt-4 text-lg">{resource.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{resource.body}</p>
+                <span className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
+                  {resource.cta}
+                </span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-admiral text-white py-24">
+      <section className="border-b border-line bg-surface-2 py-16">
         <div className="container-x">
-          <div className="max-w-3xl">
-            <p className="eyebrow mb-4">Insights</p>
-            <h2 className="!text-gold">From the Blog</h2>
+          <div className="max-w-2xl">
+            <p className="eyebrow">Insights</p>
+            <h2 className="mt-3">From the Desk</h2>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {POSTS.map((p) => (
-              <article key={p.title} className="card-institutional flex flex-col">
-                <p className="text-xs uppercase tracking-[0.16em] text-gold">{p.date}</p>
-                <h3 className="mt-3 !text-white !text-lg">{p.title}</h3>
-                <p className="mt-3 text-sm text-white/70 flex-1">{p.excerpt}</p>
-                <a href="#" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline">
-                  Read <ArrowRight className="h-4 w-4" />
-                </a>
+          <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
+            {POSTS.map((post) => (
+              <article key={post.title} className="flex flex-col bg-canvas p-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                  {post.date}
+                </p>
+                <h3 className="mt-3 text-lg">{post.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-offwhite py-24">
+      <section className="py-16">
         <div className="container-x">
-          <div className="max-w-3xl">
-            <p className="eyebrow mb-4">Upcoming</p>
-            <h2>Events & Pitch Days</h2>
+          <div className="max-w-2xl">
+            <p className="eyebrow">Upcoming</p>
+            <h2 className="mt-3">Events & Roundtables</h2>
           </div>
-          <div className="mt-10 grid gap-4">
-            {EVENTS.map((e) => (
-              <div key={e.title} className="flex items-center gap-6 rounded-lg bg-white border border-border p-5 hover:border-gold transition-colors">
-                <div className="flex flex-col items-center justify-center w-16 h-16 rounded bg-admiral text-white">
-                  <span className="font-serif text-2xl leading-none">{e.d}</span>
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-gold mt-0.5">{e.m}</span>
+          <div className="mt-10 grid gap-px border border-line bg-line">
+            {EVENTS.map((event) => (
+              <div key={event.title} className="flex items-center gap-5 bg-canvas p-5">
+                <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center border border-line bg-surface-2">
+                  <span className="font-mono text-lg leading-none text-accent">{event.d}</span>
+                  <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                    {event.m}
+                  </span>
                 </div>
                 <div className="flex-1">
-                  <h4 className="!text-base text-admiral">{e.title}</h4>
-                  <p className="text-sm text-muted-foreground">{e.loc}</p>
+                  <h3 className="text-base">{event.title}</h3>
+                  <p className="text-sm text-muted">{event.loc}</p>
                 </div>
-                <Calendar className="h-5 w-5 text-gold hidden sm:block" />
+                <Calendar className="hidden h-4 w-4 text-accent sm:block" />
               </div>
             ))}
           </div>

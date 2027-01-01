@@ -1,73 +1,58 @@
 import { Link } from "@tanstack/react-router";
-import { Linkedin, Twitter, Youtube } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { FOOTER_LINKS } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="bg-admiral text-white/80">
-      <div className="container-x py-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-3">
-              <img src={logo} alt="" width={40} height={40} className="h-10 w-10" loading="lazy" />
-              <span className="font-serif text-lg text-white">
-                Brahmaputra <span className="text-gold">Capital</span>
+    <footer className="border-t border-line bg-canvas">
+      <div className="container-x py-14">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2.5">
+              <img src={logo} alt="" width={28} height={28} className="h-7 w-7" loading="lazy" />
+              <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">
+                Brahmaputra <span className="text-accent">Capital</span>
               </span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/60 max-w-xs">
-              Assam's first direct-equity platform for revenue-generating MSMEs. Connecting local
-              capital to local enterprise.
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink/80">
+              Structured debt, working capital, and private capital advisory for operating MSMEs,
+              alongside an offline private desk for investors.
             </p>
-            <div className="mt-6 flex items-center gap-4">
-              <a href="#" aria-label="LinkedIn" className="text-white/60 hover:text-gold transition-colors"><Linkedin className="h-5 w-5" /></a>
-              <a href="#" aria-label="Twitter" className="text-white/60 hover:text-gold transition-colors"><Twitter className="h-5 w-5" /></a>
-              <a href="#" aria-label="YouTube" className="text-white/60 hover:text-gold transition-colors"><Youtube className="h-5 w-5" /></a>
-            </div>
+            <p className="mt-4 max-w-xl text-xs leading-relaxed text-muted">
+              Brahmaputra Capital does not publicly offer, list, or solicit securities or debt
+              instruments online. All engagement is private, invitation-led, and conducted offline
+              in compliance with the Companies Act, 2013 and applicable SEBI private placement
+              regulations. Nothing on this website constitutes an offer, solicitation or invitation
+              to subscribe to any security or debt instrument.
+            </p>
           </div>
 
-          <FooterCol title="Quick Links" items={[
-            { to: "/about", label: "About" },
-            { to: "/legal", label: "Contact" },
-            { to: "/resources", label: "Resources" },
-            { to: "/resources", label: "Blog" },
-          ]} />
-          <FooterCol title="For MSMEs" items={[
-            { to: "/msmes", label: "Apply Now" },
-            { to: "/msmes", label: "Eligibility" },
-            { to: "/msmes", label: "FAQ" },
-          ]} />
-          <FooterCol title="For Investors" items={[
-            { to: "/investors", label: "Deal Flow" },
-            { to: "/investors", label: "Family Office" },
-            { to: "/investors", label: "Anchor Corner" },
-          ]} />
+          {FOOTER_LINKS.map((group) => (
+            <div key={group.title}>
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                {group.title}
+              </h2>
+              <ul className="mt-4 space-y-2.5">
+                {group.items.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.to}
+                      className="text-sm text-muted transition-colors hover:text-ink"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="text-xs text-white/50">© 2026 Brahmaputra Capital. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/50">
-            <Link to="/legal" className="hover:text-gold">Privacy Policy</Link>
-            <Link to="/legal" className="hover:text-gold">Terms of Service</Link>
-            <Link to="/legal" className="hover:text-gold">SEBI Disclaimer</Link>
-            <Link to="/legal" className="hover:text-gold">Data Protection</Link>
-          </div>
+        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
+          <p>© 2027 Brahmaputra Capital. All rights reserved.</p>
+          <p className="font-mono uppercase tracking-[0.14em]">Guwahati · Assam · India</p>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterCol({ title, items }: { title: string; items: { to: string; label: string }[] }) {
-  return (
-    <div>
-      <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">{title}</h4>
-      <ul className="mt-5 space-y-3 text-sm text-white/70">
-        {items.map((it, i) => (
-          <li key={i}>
-            <Link to={it.to} className="hover:text-gold transition-colors">{it.label}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
