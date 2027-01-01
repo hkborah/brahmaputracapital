@@ -60,28 +60,43 @@ const SCHEMA_STATEMENTS = [
   "CREATE INDEX IF NOT EXISTS idx_investor_eois_email ON investor_eois (email)",
 ];
 
-function readEnvVar(name: string): string | undefined {
-  // Nitro + nodejs_compat normally exposes secrets on process.env.
-  const fromProcess = typeof process !== "undefined" ? process.env?.[name] : undefined;
-  if (fromProcess) return fromProcess;
+export function readEnvVar(name: string): string | undefined {
+  // Nitro + nodejs_compat normally exposes secrets on process.env. Guard in
+  // case the runtime exposes a read-only or throwing env object.
+  try {
+    const fromProcess = typeof process !== "undefined" ? process.env?.[name] : undefined;
+    if (fromProcess) return fromProcess;
+  } catch {
+    // fall through to Cloudflare runtime env
+  }
 
   // Nitro's Cloudflare module handler sets globalThis.__env__ from the Worker
   // env on every request, so fall back to it when process.env does not carry
   // the binding.
-  const cfEnv = (globalThis as { __env__?: Record<string, unknown> }).__env__;
-  const fromCf = cfEnv?.[name];
-  return typeof fromCf === "string" ? fromCf : undefined;
+  try {
+    const cfEnv = (globalThis as { __env__?: Record<string, unknown> }).__env__;
+    const fromCf = cfEnv?.[name];
+    return typeof fromCf === "string" ? fromCf : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 async function ensureSchema(client: ReturnType<typeof createClient>): Promise<void> {
   if (!schemaPromise) {
-    schemaPromise = client
-      .batch(SCHEMA_STATEMENTS.map((sql) => ({ sql })))
-      .then(() => undefined)
-      .catch((error) => {
-        schemaPromise = undefined;
-        throw error;
-      });
+    schemaPromise = (async () => {
+      for (const sql of SCHEMA_STATEMENTS) {
+        try {
+          await client.execute(sql);
+        } catch (error) {
+          console.error("[db] schema statement failed:", sql.slice(0, 80), error);
+          throw error;
+        }
+      }
+    })().catch((error) => {
+      schemaPromise = undefined;
+      throw error;
+    });
   }
   await schemaPromise;
 }

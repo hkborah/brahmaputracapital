@@ -68,7 +68,7 @@ export const submitMsmeApplication = createServerFn({ method: "POST" })
       throw error;
     }
 
-    return { ok: true as const, refId, submittedAt };
+    return { ok: true as const, refId, submittedAt, mode: "live" as const };
   });
 
 export const submitInvestorEoi = createServerFn({ method: "POST" })
@@ -114,5 +114,5 @@ export const submitInvestorEoi = createServerFn({ method: "POST" })
       throw error;
     }
 
-    return { ok: true as const, refId, submittedAt };
+    return { ok: true as const, refId, submittedAt, mode: "live" as const };
   });

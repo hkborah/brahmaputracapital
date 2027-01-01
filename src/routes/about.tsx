@@ -44,12 +44,12 @@ function AboutPage() {
         accent="Institutional Rigour. Local Roots."
       />
 
-      <section className="border-b border-line py-16">
+      <section className="bg-offwhite py-24">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
-            <p className="eyebrow">Our Story</p>
-            <h2 className="mt-3">From the Banks of the Brahmaputra.</h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
+            <p className="eyebrow mb-4">Our Story</p>
+            <h2>From the Banks of the Brahmaputra.</h2>
+            <div className="mt-6 space-y-4 text-muted-foreground">
               <p>
                 Brahmaputra Capital was founded on a simple observation: Assam has ambitious
                 businesses and Assam has capital. The two rarely meet.
@@ -68,15 +68,15 @@ function AboutPage() {
             </div>
           </div>
 
-          <div className="border border-line bg-surface p-6 md:p-8">
-            <p className="eyebrow">At a Glance</p>
-            <dl className="mt-5 space-y-4">
+          <div className="rounded-2xl border-t-4 border-gold bg-white p-8 shadow-[0_10px_40px_-12px_rgba(10,22,40,0.15)]">
+            <p className="eyebrow mb-4">At a Glance</p>
+            <dl className="space-y-4">
               {AT_A_GLANCE.map(([label, value]) => (
-                <div key={label} className="border-t border-line pt-4">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                <div key={label} className="border-t border-border pt-4">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {label}
                   </dt>
-                  <dd className="mt-1 text-sm text-ink">{value}</dd>
+                  <dd className="mt-1 text-sm text-admiral">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -84,41 +84,43 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-line bg-surface-2 py-16">
+      <section className="bg-admiral py-24 text-white">
         <div className="container-x">
           <div className="max-w-3xl">
-            <p className="eyebrow">The Team</p>
-            <h2 className="mt-3">Founders & Leadership</h2>
+            <p className="eyebrow mb-4">The Team</p>
+            <h2 className="!text-gold">Founders & Leadership</h2>
           </div>
-          <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {PEOPLE.map((person) => (
-              <div key={person.name} className="bg-canvas p-6">
-                <div className="flex h-14 w-14 items-center justify-center border border-line bg-surface-2 font-mono text-sm text-accent">
+              <div key={person.name} className="card-institutional">
+                <div className="flex h-14 w-14 items-center justify-center border border-gold/40 bg-admiral font-serif text-lg text-gold">
                   {initials(person.name)}
                 </div>
-                <h3 className="mt-5 text-lg">{person.name}</h3>
-                <p className="text-sm text-accent">{person.title}</p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                <h3 className="mt-5 !text-white !text-lg">{person.name}</h3>
+                <p className="text-sm text-gold">{person.title}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.1em] text-white/55">
                   {person.cred}
                 </p>
-                <p className="mt-3 text-xs leading-relaxed text-muted">{person.bio}</p>
+                <p className="mt-3 text-xs leading-relaxed text-white/65">{person.bio}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-b border-line py-14">
+      <section className="bg-offwhite py-20">
         <div className="container-x">
-          <p className="eyebrow">Ecosystem</p>
-          <h2 className="mt-3">Institutional Context</h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted">
-            Organizations active in Assam's MSME, credit and enterprise ecosystem. No formal
-            association or endorsement is implied.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          <div className="max-w-3xl">
+            <p className="eyebrow mb-4">Ecosystem</p>
+            <h2>Institutional Context</h2>
+            <p className="mt-5 text-muted-foreground">
+              Organizations active in Assam's MSME, credit and enterprise ecosystem. No formal
+              association or endorsement is implied.
+            </p>
+          </div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-12 gap-y-6">
             {INSTITUTIONAL_PARTNERS.map((name) => (
-              <span key={name} className="font-mono text-sm uppercase tracking-[0.1em] text-muted">
+              <span key={name} className="font-serif text-xl text-admiral/70">
                 {name}
               </span>
             ))}
@@ -126,41 +128,41 @@ function AboutPage() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-24 py-16">
-        <div className="container-x grid gap-10 lg:grid-cols-2">
+      <section id="contact" className="scroll-mt-24 bg-navy py-24 text-white">
+        <div className="container-x grid gap-12 lg:grid-cols-2">
           <div>
-            <p className="eyebrow">Contact</p>
-            <h2 className="mt-3">Let's Talk.</h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+            <p className="eyebrow mb-4">Contact</p>
+            <h2 className="!text-gold">Let's Talk.</h2>
+            <p className="mt-5 max-w-md text-white/75">
               Founders, investors, and partners — start with the relevant desk and a senior partner
               will respond within 24–48 business hours.
             </p>
-            <ul className="mt-8 space-y-4 text-sm text-ink">
+            <ul className="mt-8 space-y-4 text-white/85">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 text-accent" />
+                <MapPin className="mt-0.5 h-5 w-5 text-gold" />
                 GS Road, Guwahati, Assam 781005
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 text-accent" />
+                <Mail className="mt-0.5 h-5 w-5 text-gold" />
                 hello@brahmaputracapital.in
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 text-accent" />
+                <Phone className="mt-0.5 h-5 w-5 text-gold" />
                 +91 361 000 0000
               </li>
             </ul>
           </div>
-          <div className="border border-line bg-surface p-6 md:p-8">
-            <p className="eyebrow">Choose a Desk</p>
-            <div className="mt-6 flex flex-col gap-3">
-              <Link to="/msmes" className="btn-primary">
+          <div className="rounded-2xl border border-gold/40 bg-admiral p-8">
+            <p className="eyebrow mb-4">Choose a Desk</p>
+            <div className="flex flex-col gap-3">
+              <Link to="/msmes" className="btn-gold">
                 Capital for Businesses
               </Link>
-              <Link to="/investors" className="btn-secondary">
+              <Link to="/investors" className="btn-outline">
                 Investor Desk
               </Link>
             </div>
-            <p className="mt-6 text-xs leading-relaxed text-muted">
+            <p className="mt-6 text-xs leading-relaxed text-white/60">
               All engagement is private and conducted offline. Nothing on this website is an offer
               or solicitation.
             </p>

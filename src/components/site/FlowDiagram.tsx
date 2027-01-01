@@ -14,40 +14,40 @@ const INVESTOR_TRACK = [
 
 export function FlowDiagram() {
   return (
-    <div className="grid gap-px border border-line bg-line lg:grid-cols-2">
-      <article className="bg-canvas p-6 md:p-8">
+    <div className="grid gap-6 md:grid-cols-2">
+      <article className="card-light">
         <p className="eyebrow">Track 1 · Businesses</p>
-        <h3 className="mt-4 text-2xl">Structured Debt & Institutional Credit</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+        <h3 className="mt-4">Structured Debt & Institutional Credit</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Working capital, term loans, and structured facilities for operating businesses.
         </p>
-        <ul className="mt-6 space-y-3 text-sm text-ink">
+        <ul className="mt-6 space-y-3 text-sm text-admiral">
           {BUSINESS_TRACK.map((item) => (
-            <li key={item} className="flex gap-3 border-t border-line pt-3">
-              <span className="mt-2 h-1 w-1 shrink-0 bg-accent" />
+            <li key={item} className="flex gap-3 border-t border-border pt-3">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </article>
 
-      <article className="bg-canvas p-6 md:p-8">
+      <article className="card-light">
         <p className="eyebrow">Track 2 · Investors</p>
-        <h3 className="mt-4 text-2xl">Offline Private Mandate Desk</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+        <h3 className="mt-4">Offline Private Mandate Desk</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Curated, offline investor engagement for private businesses and assets.
         </p>
-        <ul className="mt-6 space-y-3 text-sm text-ink">
+        <ul className="mt-6 space-y-3 text-sm text-admiral">
           {INVESTOR_TRACK.map((item) => (
-            <li key={item} className="flex gap-3 border-t border-line pt-3">
-              <span className="mt-2 h-1 w-1 shrink-0 bg-accent" />
+            <li key={item} className="flex gap-3 border-t border-border pt-3">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </article>
 
-      <p className="bg-canvas p-6 text-xs leading-relaxed text-muted md:p-8 lg:col-span-2">
+      <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-muted-foreground md:col-span-2">
         Brahmaputra Capital does not take custody of funds and does not operate a public lending or
         investment marketplace. All engagement is private and conducted offline.
       </p>

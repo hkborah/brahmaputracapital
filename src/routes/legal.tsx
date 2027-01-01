@@ -27,8 +27,8 @@ function LegalPage() {
         title="Legal & Compliance"
         accent="Transparency. Governance. Compliance."
       />
-      <section className="py-16">
-        <div className="container-x max-w-3xl space-y-12">
+      <section className="bg-offwhite py-20">
+        <div className="container-x max-w-3xl space-y-14">
           <Block title="SEBI Disclaimer">
             <p>
               Brahmaputra Capital is a facilitator and private capital desk, not a pooled investment
@@ -95,9 +95,9 @@ function LegalPage() {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="text-2xl">{title}</h2>
-      <span className="mt-4 block h-px w-14 bg-accent" />
-      <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">{children}</div>
+      <h2 className="!text-2xl">{title}</h2>
+      <span className="gold-rule mt-4" />
+      <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">{children}</div>
     </div>
   );
 }

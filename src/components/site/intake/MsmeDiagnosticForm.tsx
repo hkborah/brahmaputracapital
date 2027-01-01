@@ -59,7 +59,11 @@ const STEPS = [
 
 export function MsmeDiagnosticForm() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [receipt, setReceipt] = useState<{ refId: string; submittedAt: string } | null>(null);
+  const [receipt, setReceipt] = useState<{
+    refId: string;
+    submittedAt: string;
+    mode: "live" | "dry-run";
+  } | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const submit = useServerFn(submitMsmeApplication);
@@ -92,7 +96,11 @@ export function MsmeDiagnosticForm() {
     setSubmitError(null);
     try {
       const result = await submit({ data: values });
-      setReceipt({ refId: result.refId, submittedAt: result.submittedAt });
+      setReceipt({
+        refId: result.refId,
+        submittedAt: result.submittedAt,
+        mode: result.mode,
+      });
     } catch (error) {
       console.error(error);
       setSubmitError(
@@ -107,6 +115,7 @@ export function MsmeDiagnosticForm() {
         kind="msme"
         refId={receipt.refId}
         submittedAt={receipt.submittedAt}
+        mode={receipt.mode}
         onReset={() => {
           reset();
           setStep(1);

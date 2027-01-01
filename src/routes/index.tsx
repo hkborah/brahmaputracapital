@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line">
+      <section className="relative flex min-h-screen items-center overflow-hidden text-white">
         <img
           src={heroImg}
           alt="Office interior overlooking the Brahmaputra River in Guwahati"
@@ -35,28 +35,33 @@ function Home() {
           width={1920}
           height={1080}
         />
-        <div className="absolute inset-0 bg-canvas/70" />
-        <div className="container-x relative flex min-h-[calc(100svh-4rem)] flex-col justify-center pb-14 pt-20">
-          <p className="eyebrow">Structured Debt · Private Capital · Institutional</p>
-          <h1 className="mt-5 max-w-4xl text-balance">
-            Private capital for Assam's operating businesses.
+        <div className="absolute inset-0 bg-admiral/70" />
+        <div className="absolute top-24 left-0 h-1 w-40 bg-gold" />
+        <div className="container-x relative z-10 py-32">
+          <p className="eyebrow mb-5 animate-fade-up">
+            Structured Debt · Private Capital · Institutional
+          </p>
+          <h1 className="!text-white max-w-4xl animate-fade-up">
+            Private capital for
+            <br />
+            <span className="text-gold">Assam's operating businesses.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base text-ink/85 md:text-lg">
+          <p className="mt-7 max-w-2xl text-lg text-white/85 animate-fade-up">
             Structured debt, working capital, and private growth capital for operating MSMEs.
           </p>
 
-          <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-2">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             <Link
               to="/msmes"
-              className="group flex flex-col bg-canvas p-7 transition-colors hover:bg-surface"
+              className="group rounded-xl border border-white/15 bg-admiral/70 p-8 backdrop-blur transition-colors hover:border-gold/60"
             >
               <p className="eyebrow">Track 1 · Businesses</p>
-              <h2 className="mt-4 text-2xl">Structured Debt & Growth Capital</h2>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+              <h2 className="mt-4 !text-white !text-2xl">Structured Debt & Growth Capital</h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">
                 Business loans, working capital, term loans, structured debt, and private growth
                 capital for operating MSMEs.
               </p>
-              <span className="mt-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-gold">
                 Raise Business Capital{" "}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
@@ -64,15 +69,15 @@ function Home() {
 
             <Link
               to="/investors"
-              className="group flex flex-col bg-canvas p-7 transition-colors hover:bg-surface"
+              className="group rounded-xl border border-white/15 bg-admiral/70 p-8 backdrop-blur transition-colors hover:border-gold/60"
             >
               <p className="eyebrow">Track 2 · Investors</p>
-              <h2 className="mt-4 text-2xl">Offline Private Mandate Desk</h2>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+              <h2 className="mt-4 !text-white !text-2xl">Offline Private Mandate Desk</h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">
                 Register offline interest in private businesses and assets. All discussions and
                 diligence happen offline.
               </p>
-              <span className="mt-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-gold">
                 Register Offline Investor Interest{" "}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
@@ -81,89 +86,92 @@ function Home() {
         </div>
       </section>
 
-      <section className="border-b border-line">
-        <div className="container-x py-14">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg">Engagement Protocol</h2>
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+      <section className="bg-offwhite py-24">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow mb-4">Process</p>
+              <h2>Engagement Protocol</h2>
+            </div>
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Offline · Partner-led
             </span>
           </div>
-          <ol className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step) => (
-              <li key={step.index} className="bg-canvas p-6">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-accent">{step.index}</p>
-                <h3 className="mt-3 text-base font-medium">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
+              <li key={step.index} className="card-light">
+                <p className="font-serif text-3xl text-gold">{step.index}</p>
+                <h3 className="mt-4 !text-xl">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="border-b border-line py-16">
+      <section className="bg-admiral py-24 text-white">
         <div className="container-x">
-          <div className="max-w-2xl">
-            <p className="eyebrow">The Problem</p>
-            <h2 className="mt-3">The Missing Middle</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+          <div className="max-w-3xl">
+            <p className="eyebrow mb-4">The Problem</p>
+            <h2 className="!text-gold">The Missing Middle</h2>
+            <p className="mt-5 text-lg text-white/75">
               Assam has over 3.5 lakh registered MSMEs. Only 0.3% ever become medium enterprises.
               The gap isn't ambition — it's access.
             </p>
           </div>
-          <div className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
             {PROBLEMS.map((item, index) => (
-              <div key={item.title} className="bg-canvas p-6">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-accent">
+              <div key={item.title} className="card-institutional">
+                <p className="font-serif text-2xl text-gold">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 text-lg">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+                <h3 className="mt-4 !text-white !text-xl">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">{item.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-b border-line bg-surface-2 py-16">
+      <section className="bg-offwhite py-24">
         <div className="container-x">
           <div className="max-w-2xl">
-            <p className="eyebrow">The Solution</p>
-            <h2 className="mt-3">Two Tracks. One Standard of Diligence.</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+            <p className="eyebrow mb-4">The Solution</p>
+            <h2>Two Tracks. One Standard of Diligence.</h2>
+            <p className="mt-5 text-muted-foreground">
               We separate business capital from investor engagement so each track is handled with
               the right process, documentation and risk discipline.
             </p>
           </div>
-          <div className="mt-8">
+          <div className="mt-14">
             <FlowDiagram />
           </div>
         </div>
       </section>
 
-      <section className="border-b border-line py-16">
+      <section className="bg-admiral py-24 text-white">
         <div className="container-x">
-          <div className="max-w-2xl">
-            <p className="eyebrow">The Engine</p>
-            <h2 className="mt-3">Structured Underwriting. Execution Discipline.</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+          <div className="max-w-3xl">
+            <p className="eyebrow mb-4">The Engine</p>
+            <h2 className="!text-gold">Structured Underwriting. Execution Discipline.</h2>
+            <p className="mt-5 text-white/75">
               Credit and capital readiness support that strengthens the business before, during and
               after a financing conversation.
             </p>
           </div>
-          <div className="mt-8 grid gap-px border border-line bg-line lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
             {PILLARS.map((pillar) => (
-              <div key={pillar.title} className="bg-canvas p-6">
-                <pillar.icon className="h-6 w-6 text-accent" />
-                <h3 className="mt-4 text-lg">{pillar.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{pillar.short}</p>
+              <div key={pillar.title} className="card-institutional">
+                <pillar.icon className="h-9 w-9 text-gold" />
+                <h3 className="mt-5 !text-white !text-xl">{pillar.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">{pillar.short}</p>
               </div>
             ))}
           </div>
-          <div className="mt-8">
+          <div className="mt-12">
             <Link
               to="/engine"
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent"
+              className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-gold hover:underline"
             >
               Explore the Engine <ArrowRight className="h-4 w-4" />
             </Link>
@@ -171,14 +179,14 @@ function Home() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="bg-navy py-24 text-white">
         <div className="container-x text-center">
-          <h2>Structured Capital for Operating Businesses.</h2>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link to="/msmes" className="btn-primary">
+          <h2 className="!text-white">Structured Capital for Operating Businesses.</h2>
+          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+            <Link to="/msmes" className="btn-gold">
               Apply for Capital
             </Link>
-            <Link to="/investors" className="btn-secondary">
+            <Link to="/investors" className="btn-outline">
               Submit Investor EOI
             </Link>
           </div>

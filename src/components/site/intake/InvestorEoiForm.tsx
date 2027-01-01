@@ -24,7 +24,11 @@ import { PillMultiGroup } from "./PillGroup";
 import { ReceiptCard } from "./ReceiptCard";
 
 export function InvestorEoiForm() {
-  const [receipt, setReceipt] = useState<{ refId: string; submittedAt: string } | null>(null);
+  const [receipt, setReceipt] = useState<{
+    refId: string;
+    submittedAt: string;
+    mode: "live" | "dry-run";
+  } | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const submit = useServerFn(submitInvestorEoi);
@@ -62,7 +66,11 @@ export function InvestorEoiForm() {
     try {
       const payload = investorEoiSchema.parse(values);
       const result = await submit({ data: payload });
-      setReceipt({ refId: result.refId, submittedAt: result.submittedAt });
+      setReceipt({
+        refId: result.refId,
+        submittedAt: result.submittedAt,
+        mode: result.mode,
+      });
     } catch (error) {
       console.error(error);
       setSubmitError(
@@ -77,6 +85,7 @@ export function InvestorEoiForm() {
         kind="investor"
         refId={receipt.refId}
         submittedAt={receipt.submittedAt}
+        mode={receipt.mode}
         onReset={() => {
           reset();
           setReceipt(null);

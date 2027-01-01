@@ -30,47 +30,49 @@ function MSMEsPage() {
         accent="Private Capital for Operating MSMEs."
         subtitle="From business loans and working capital to term loans, structured debt and private growth capital — tell us what the business needs. A partner reviews every diagnostic within 48 business hours."
         cta={
-          <a href="#diagnostic" className="btn-primary">
+          <a href="#diagnostic" className="btn-gold">
             Start Capital Diagnostic <ArrowRight className="h-4 w-4" />
           </a>
         }
       />
 
-      <section className="border-b border-line py-16">
+      <section className="bg-offwhite py-24">
         <div className="container-x">
           <div className="max-w-2xl">
-            <p className="eyebrow">Capital Solutions</p>
-            <h2 className="mt-3">Instrument Matrix</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+            <p className="eyebrow mb-4">Capital Solutions</p>
+            <h2>Instrument Matrix</h2>
+            <p className="mt-5 text-muted-foreground">
               Indicative ranges only. Final terms are subject to diligence and offline
               documentation.
             </p>
           </div>
-          <div className="mt-8 overflow-x-auto border border-line">
+          <div className="mt-12 overflow-x-auto rounded-2xl bg-white shadow-[0_10px_40px_-12px_rgba(10,22,40,0.15)]">
             <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-              <thead className="bg-surface">
-                <tr className="border-b border-line">
-                  <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+              <thead className="bg-admiral">
+                <tr>
+                  <th className="px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold">
                     Instrument
                   </th>
-                  <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+                  <th className="px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold">
                     Typical Ticket
                   </th>
-                  <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+                  <th className="px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold">
                     Indicative Horizon
                   </th>
-                  <th className="px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+                  <th className="px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold">
                     Ideal Fit
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {CAPITAL_SOLUTIONS.map((solution) => (
-                  <tr key={solution.instrument} className="border-b border-line last:border-b-0">
-                    <td className="px-4 py-4 font-medium text-ink">{solution.instrument}</td>
-                    <td className="px-4 py-4 font-mono text-accent">{solution.ticket}</td>
-                    <td className="px-4 py-4 font-mono text-muted">{solution.horizon}</td>
-                    <td className="px-4 py-4 text-muted">{solution.idealFit}</td>
+                  <tr key={solution.instrument} className="border-b border-border last:border-b-0">
+                    <td className="px-5 py-5 font-serif text-lg text-admiral">
+                      {solution.instrument}
+                    </td>
+                    <td className="px-5 py-5 font-semibold text-gold-deep">{solution.ticket}</td>
+                    <td className="px-5 py-5 text-muted-foreground">{solution.horizon}</td>
+                    <td className="px-5 py-5 text-muted-foreground">{solution.idealFit}</td>
                   </tr>
                 ))}
               </tbody>
@@ -79,39 +81,39 @@ function MSMEsPage() {
         </div>
       </section>
 
-      <section className="border-b border-line bg-surface-2 py-16">
+      <section className="bg-admiral py-24 text-white">
         <div className="container-x">
           <div className="max-w-2xl">
-            <p className="eyebrow">Eligibility</p>
-            <h2 className="mt-3">Who We Work With</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+            <p className="eyebrow mb-4">Eligibility</p>
+            <h2 className="!text-gold">Who We Work With</h2>
+            <p className="mt-5 text-white/75">
               Clear minimums for operating businesses. Exceptions may be discussed offline where
               cash flows and collateral are strong.
             </p>
           </div>
-          <dl className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          <dl className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {MSME_ELIGIBILITY.map((item) => (
-              <div key={item.label} className="bg-canvas p-5">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+              <div key={item.label} className="card-institutional">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
                   {item.label}
                 </dt>
-                <dd className="mt-2 text-sm font-medium text-ink">{item.value}</dd>
+                <dd className="mt-3 font-serif text-lg text-white">{item.value}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section id="diagnostic" className="scroll-mt-24 py-16">
+      <section id="diagnostic" className="scroll-mt-24 bg-offwhite py-24">
         <div className="container-x">
           <div className="max-w-2xl">
-            <p className="eyebrow">Capital Diagnostic</p>
-            <h2 className="mt-3">Three steps. Step one is tap-only.</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+            <p className="eyebrow mb-4">Capital Diagnostic</p>
+            <h2>Three steps. Step one is tap-only.</h2>
+            <p className="mt-5 text-muted-foreground">
               No PAN, Aadhaar, CIBIL or bank numbers are requested at this stage.
             </p>
           </div>
-          <div className="mt-8 max-w-3xl">
+          <div className="mt-12 max-w-3xl">
             <MsmeDiagnosticForm />
           </div>
         </div>

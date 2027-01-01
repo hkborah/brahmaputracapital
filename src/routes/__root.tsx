@@ -20,15 +20,16 @@ const SITE_DESCRIPTION =
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
+    <div className="flex min-h-screen items-center justify-center bg-admiral px-4 text-white">
       <div className="max-w-md text-center">
         <p className="eyebrow">Error 404</p>
-        <h1 className="mt-4 text-5xl">Page not found</h1>
-        <p className="mt-3 text-sm text-muted">
+        <h1 className="mt-4 !text-gold !text-7xl">404</h1>
+        <h2 className="mt-4 !text-white">Page not found</h2>
+        <p className="mt-2 text-sm text-white/60">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-8">
-          <Link to="/" className="btn-primary">
+          <Link to="/" className="btn-gold">
             Go home
           </Link>
         </div>
@@ -42,11 +43,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
+    <div className="flex min-h-screen items-center justify-center bg-admiral px-4 text-white">
       <div className="max-w-md text-center">
         <p className="eyebrow">Service interruption</p>
-        <h1 className="mt-4 text-3xl">This page didn't load</h1>
-        <p className="mt-3 text-sm text-muted">
+        <h1 className="mt-4 !text-white !text-2xl">This page didn't load</h1>
+        <p className="mt-2 text-sm text-white/60">
           Something went wrong on our end. Try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -55,11 +56,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="btn-primary"
+            className="btn-gold"
           >
             Try again
           </button>
-          <a href="/" className="btn-secondary">
+          <a href="/" className="btn-outline">
             Go home
           </a>
         </div>
@@ -91,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap",
       },
     ],
   }),
@@ -107,7 +108,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="bg-canvas text-ink antialiased">
+      <body>
         {children}
         <Scripts />
       </body>
@@ -120,7 +121,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col bg-canvas text-ink">
+      <div className="flex min-h-screen flex-col bg-offwhite">
         <Header />
         <main className="flex-1">
           <Outlet />
