@@ -24,6 +24,28 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+const MANDATE_TOP = [
+  { index: "01", label: "TICKET RANGE", value: "₹50L – ₹15Cr+" },
+  { index: "02", label: "TARGET PROFILE", value: "Operating MSMEs" },
+  { index: "03", label: "INITIAL DIAGNOSTIC", value: "48-Hour Review" },
+  { index: "04", label: "INVESTOR DESK", value: "100% Offline Mandate" },
+] as const;
+
+const CAPITAL_INSTRUMENTS = [
+  "Working Capital (CC / OD / Invoice)",
+  "Term Loans & CapEx Financing",
+  "Structured & Mezzanine Debt",
+  "Debt Refinancing & Restructuring",
+  "Private Growth Capital",
+] as const;
+
+const INSTITUTIONAL_STANDARDS = [
+  "Structured Credit Pre-Screening",
+  "Offline Diligence & Structuring",
+  "Zero Public Deal Listings",
+  "Strict Promoter & Investor Confidentiality",
+] as const;
+
 function Home() {
   return (
     <>
@@ -82,6 +104,76 @@ function Home() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-admiral py-16 text-white">
+        <div className="container-x">
+          <div className="overflow-hidden rounded-sm border border-white/10 bg-[#121821]">
+            <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+              <span className="h-1.5 w-1.5 bg-gold" />
+              <h2 className="font-terminal text-[11px] font-medium uppercase tracking-[0.18em] !text-[#E6EDF3]">
+                MANDATE ARCHITECTURE
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 gap-px bg-white/10 md:grid-cols-4">
+              {MANDATE_TOP.map((item) => (
+                <div key={item.index} className="bg-[#121821] p-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-terminal text-[11px] text-gold">{item.index}</span>
+                    <span className="font-terminal text-[11px] text-white/25">//</span>
+                    <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
+                      {item.label}
+                    </span>
+                  </div>
+                  <p className="mt-3 font-terminal text-sm text-[#E6EDF3] md:text-base">
+                    {item.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid gap-px border-t border-white/10 bg-white/10 lg:grid-cols-12">
+              <div className="bg-[#121821] p-6 lg:col-span-7">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  CAPITAL INSTRUMENTS
+                </p>
+                <ul className="mt-4">
+                  {CAPITAL_INSTRUMENTS.map((item, index) => (
+                    <li
+                      key={item}
+                      className="flex items-baseline gap-4 border-b border-white/10 py-3 last:border-b-0"
+                    >
+                      <span className="font-terminal text-[11px] text-gold">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-terminal text-sm text-[#E6EDF3]">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-[#121821] p-6 lg:col-span-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  INSTITUTIONAL STANDARDS
+                </p>
+                <ul className="mt-4">
+                  {INSTITUTIONAL_STANDARDS.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-3 border-b border-white/10 py-3 last:border-b-0"
+                    >
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center border border-white/20">
+                        <span className="h-1.5 w-1.5 bg-gold" />
+                      </span>
+                      <span className="text-sm text-white/80">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
-import { INSTITUTIONAL_PARTNERS, PEOPLE } from "@/lib/content";
+import { PEOPLE } from "@/lib/content";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -103,26 +103,6 @@ function AboutPage() {
                 </p>
                 <p className="mt-3 text-xs leading-relaxed text-white/65">{person.bio}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-offwhite py-20">
-        <div className="container-x">
-          <div className="max-w-3xl">
-            <p className="eyebrow mb-4">Ecosystem</p>
-            <h2>Institutional Context</h2>
-            <p className="mt-5 text-muted-foreground">
-              Organizations active in Assam's MSME, credit and enterprise ecosystem. No formal
-              association or endorsement is implied.
-            </p>
-          </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-12 gap-y-6">
-            {INSTITUTIONAL_PARTNERS.map((name) => (
-              <span key={name} className="font-serif text-xl text-admiral/70">
-                {name}
-              </span>
             ))}
           </div>
         </div>

@@ -221,14 +221,6 @@ export const CASES = [
   },
 ] as const;
 
-export const INSTITUTIONAL_PARTNERS = [
-  "Assam Startup",
-  "SIDBI",
-  "FICCI Assam",
-  "CII",
-  "MSME-DI",
-] as const;
-
 export const FEATURED: FeaturedResource[] = [
   {
     icon: FileText,
