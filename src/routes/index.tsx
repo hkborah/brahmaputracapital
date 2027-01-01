@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import heroImg from "@/assets/hero-office.jpg";
 import { FlowDiagram } from "@/components/site/FlowDiagram";
 import { PILLARS, PROBLEMS, PROCESS_STEPS } from "@/lib/content";
 
@@ -26,13 +27,21 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="border-b border-line">
-        <div className="container-x flex min-h-[calc(100svh-4rem)] flex-col justify-center pb-14 pt-20">
+      <section className="relative overflow-hidden border-b border-line">
+        <img
+          src={heroImg}
+          alt="Office interior overlooking the Brahmaputra River in Guwahati"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          width={1920}
+          height={1080}
+        />
+        <div className="absolute inset-0 bg-canvas/70" />
+        <div className="container-x relative flex min-h-[calc(100svh-4rem)] flex-col justify-center pb-14 pt-20">
           <p className="eyebrow">Structured Debt · Private Capital · Institutional</p>
           <h1 className="mt-5 max-w-4xl text-balance">
             Private capital for Assam's operating businesses.
           </h1>
-          <p className="mt-6 max-w-2xl text-base text-muted md:text-lg">
+          <p className="mt-6 max-w-2xl text-base text-ink/85 md:text-lg">
             Structured debt, working capital, and private growth capital for operating MSMEs.
           </p>
 
