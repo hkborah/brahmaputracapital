@@ -20,7 +20,7 @@ export const submitMsmeApplication = createServerFn({ method: "POST" })
     const tierScore = computeMsmeTierScore(data);
     const refId = generateRefId("BC-MSME");
     const submittedAt = new Date().toISOString();
-    const db = getDb();
+    const db = await getDb();
 
     if (!db) {
       console.log(
@@ -30,38 +30,43 @@ export const submitMsmeApplication = createServerFn({ method: "POST" })
       return { ok: true as const, refId, submittedAt, mode: "dry-run" as const };
     }
 
-    await db.execute({
-      sql: `INSERT INTO msme_applications (
+    try {
+      await db.execute({
+        sql: `INSERT INTO msme_applications (
         ref_id, funding_type, ticket_band, urgency, entity_type, sector, vintage,
         annual_turnover, profitability, existing_debt, collateral, gst_udyam_registered,
         company_name, city_state, use_of_funds, deck_url, contact_name, designation,
         phone_whatsapp, email, tier_score, created_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        refId,
-        data.fundingType,
-        data.ticketBand,
-        data.urgency,
-        data.entityType,
-        data.sector,
-        data.vintage,
-        data.annualTurnover,
-        data.profitability,
-        data.existingDebt,
-        data.collateral,
-        data.gstUdyamRegistered ? 1 : 0,
-        data.companyName,
-        data.cityState,
-        data.useOfFunds,
-        data.deckUrl || null,
-        data.contactName,
-        data.designation,
-        data.phoneWhatsApp,
-        data.email,
-        tierScore,
-        submittedAt,
-      ],
-    });
+        args: [
+          refId,
+          data.fundingType,
+          data.ticketBand,
+          data.urgency,
+          data.entityType,
+          data.sector,
+          data.vintage,
+          data.annualTurnover,
+          data.profitability,
+          data.existingDebt,
+          data.collateral,
+          data.gstUdyamRegistered ? 1 : 0,
+          data.companyName,
+          data.cityState,
+          data.useOfFunds,
+          data.deckUrl || null,
+          data.contactName,
+          data.designation,
+          data.phoneWhatsApp,
+          data.email,
+          tierScore,
+          submittedAt,
+        ],
+      });
+    } catch (error) {
+      console.error("[intake][msme] failed to save application", error);
+      throw error;
+    }
 
     return { ok: true as const, refId, submittedAt };
   });
@@ -71,7 +76,7 @@ export const submitInvestorEoi = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const refId = generateRefId("BC-INV");
     const submittedAt = new Date().toISOString();
-    const db = getDb();
+    const db = await getDb();
 
     if (!db) {
       console.log(
@@ -80,29 +85,34 @@ export const submitInvestorEoi = createServerFn({ method: "POST" })
       return { ok: true as const, refId, submittedAt, mode: "dry-run" as const };
     }
 
-    await db.execute({
-      sql: `INSERT INTO investor_eois (
+    try {
+      await db.execute({
+        sql: `INSERT INTO investor_eois (
         ref_id, investor_category, asset_interests, allocation_band, horizon,
         preferred_channel, full_name, organization, phone_whatsapp, email, city,
         mandate_notes, compliance_accepted, created_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        refId,
-        data.investorCategory,
-        JSON.stringify(data.assetInterests),
-        data.allocationBand,
-        data.horizon,
-        data.preferredChannel,
-        data.fullName,
-        data.organization || null,
-        data.phoneWhatsApp,
-        data.email,
-        data.city,
-        data.mandateNotes || null,
-        data.complianceAccepted ? 1 : 0,
-        submittedAt,
-      ],
-    });
+        args: [
+          refId,
+          data.investorCategory,
+          JSON.stringify(data.assetInterests),
+          data.allocationBand,
+          data.horizon,
+          data.preferredChannel,
+          data.fullName,
+          data.organization || null,
+          data.phoneWhatsApp,
+          data.email,
+          data.city,
+          data.mandateNotes || null,
+          data.complianceAccepted ? 1 : 0,
+          submittedAt,
+        ],
+      });
+    } catch (error) {
+      console.error("[intake][investor] failed to save EOI", error);
+      throw error;
+    }
 
     return { ok: true as const, refId, submittedAt };
   });
