@@ -7,7 +7,15 @@ export interface Person {
   title: string;
   cred: string;
   bio: string;
+  photo?: string;
+  monogram?: string;
 }
+
+const uploadedHkPortrait = Object.values(
+  import.meta.glob<{ default: string }>("../assets/hk-borah.{jpg,jpeg,png,webp}", {
+    eager: true,
+  }),
+)[0]?.default;
 
 export interface Pillar {
   icon: LucideIcon;
@@ -160,10 +168,12 @@ export const PEOPLE: Person[] = [
     bio: "20 years across investment banking and private capital in Mumbai and Singapore. Returned to Assam to build the region's institutional capital markets.",
   },
   {
-    name: "Priya Deka",
-    title: "Head of Diligence",
-    cred: "CA · Ex-Big Four",
-    bio: "Chartered Accountant and former Big Four assurance partner. Led diligence on 40+ mid-market transactions across South Asia.",
+    name: "HK Borah",
+    title: "Founder & Managing Partner",
+    cred: "IIM Calcutta · ISI Bangalore · Certified Independent Director",
+    bio: "Founder of Brahmaputra Capital and Pan IIM Consulting Organization (PICO). Formerly Chief Information Officer at IIM Calcutta Innovation Park (IIMCIP), he is a Certified Independent Director and Lean Six Sigma Master Black Belt (ISI Bangalore) with a track record of over ₹300 Cr raised across MSME and enterprise mandates. He advises operating businesses on debt structuring, capital readiness, bottleneck removal, and institutional governance.",
+    photo: uploadedHkPortrait ?? "/assets/hk-borah.jpg",
+    monogram: "HK",
   },
   {
     name: "Rajiv Sharma",
