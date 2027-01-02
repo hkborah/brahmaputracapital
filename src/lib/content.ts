@@ -171,7 +171,7 @@ export const PEOPLE: Person[] = [
     name: "HK Borah",
     title: "Founder & Managing Partner",
     cred: "IIM Calcutta · ISI Bangalore · Certified Independent Director",
-    bio: "Founder of Brahmaputra Capital and Pan IIM Consulting Organization (PICO). Formerly Chief Information Officer at IIM Calcutta Innovation Park (IIMCIP), he is a Certified Independent Director and Lean Six Sigma Master Black Belt (ISI Bangalore) with a track record of over ₹300 Cr raised across MSME and enterprise mandates. He advises operating businesses on debt structuring, capital readiness, bottleneck removal, and institutional governance.",
+    bio: "Founder of Brahmaputra Capital and Pan IIM Consulting Organization (PICO). Formerly Management Consulting Lead at Accenture ASEAN and Chief Investment Officer of IIM Calcutta's incubator, he was brought in to build the startup ecosystem in East and NE India, he is a Certified Independent Director and Lean Six Sigma Master Black Belt (ISI Bangalore) with a track record of over ₹300 Cr raised across MSME and enterprise mandates. He advises operating businesses on debt structuring, capital readiness, bottleneck removal, and institutional governance.",
     photo: uploadedHkPortrait ?? "/assets/hk-borah.jpg",
     monogram: "HK",
   },
