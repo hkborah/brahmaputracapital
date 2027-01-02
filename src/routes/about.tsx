@@ -45,41 +45,43 @@ function AboutPage() {
       />
 
       <section className="bg-offwhite py-24">
-        <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-start">
-          <div>
-            <p className="eyebrow mb-4">Our Story</p>
-            <h2>From the Banks of the Brahmaputra.</h2>
-            <div className="mt-6 space-y-4 text-muted-foreground">
-              <p>
-                Brahmaputra Capital was founded on a simple observation: Assam has ambitious
-                businesses and Assam has capital. The two rarely meet.
-              </p>
-              <p>
-                We built an institutional-grade private capital desk to bridge that gap - combining
-                metro-standard diligence with an operator's obsession with post-close execution. We
-                don't pool funds. We don't take custody. We connect, diligence, structure, and roll
-                up our sleeves.
-              </p>
-              <p>
-                Our conviction: the next generation of India's medium enterprises will be built
-                here, in the North East, by founders who deserve capital partners who understand
-                both national standards and local realities.
-              </p>
+        <div className="container-x">
+          <p className="eyebrow mb-4">Our Story</p>
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+            <div>
+              <h2>From the Banks of the Brahmaputra.</h2>
+              <div className="mt-6 space-y-4 text-muted-foreground">
+                <p>
+                  Brahmaputra Capital was founded on a simple observation: Assam has ambitious
+                  businesses and Assam has capital. The two rarely meet.
+                </p>
+                <p>
+                  We built an institutional-grade private capital desk to bridge that gap -
+                  combining metro-standard diligence with an operator's obsession with post-close
+                  execution. We don't pool funds. We don't take custody. We connect, diligence,
+                  structure, and roll up our sleeves.
+                </p>
+                <p>
+                  Our conviction: the next generation of India's medium enterprises will be built
+                  here, in the North East, by founders who deserve capital partners who understand
+                  both national standards and local realities.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="rounded-2xl border-t-4 border-gold bg-white p-8 shadow-[0_10px_40px_-12px_rgba(10,22,40,0.15)]">
-            <p className="eyebrow mb-4">At a Glance</p>
-            <dl className="space-y-4">
-              {AT_A_GLANCE.map(([label, value]) => (
-                <div key={label} className="border-t border-border pt-4">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    {label}
-                  </dt>
-                  <dd className="mt-1 text-sm text-admiral">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="rounded-2xl border-t-4 border-gold bg-white p-8 shadow-[0_10px_40px_-12px_rgba(10,22,40,0.15)]">
+              <p className="eyebrow mb-4">At a Glance</p>
+              <dl className="space-y-4">
+                {AT_A_GLANCE.map(([label, value]) => (
+                  <div key={label} className="border-t border-border pt-4">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      {label}
+                    </dt>
+                    <dd className="mt-1 text-sm text-admiral">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
       </section>
