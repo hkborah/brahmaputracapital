@@ -183,7 +183,10 @@ function AboutPage() {
                 title="Map of Brahmaputra Capital office in Guwahati"
                 src="https://maps.google.com/maps?q=58%2C%20Jayanagar%20Rd%2C%20Jaya%20Nagar%2C%20Six%20Mile%2C%20Guwahati%2C%20Assam%20781022&output=embed"
                 className="h-[320px] min-h-[320px] w-full opacity-85 transition-opacity duration-300 hover:opacity-100 lg:h-full"
-                style={{ filter: "grayscale(100%) invert(92%) contrast(88%)" }}
+                style={{
+                  filter:
+                    "invert(92%) hue-rotate(180deg) saturate(85%) brightness(92%) contrast(92%)",
+                }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
