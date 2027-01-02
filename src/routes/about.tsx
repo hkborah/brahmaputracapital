@@ -1,5 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { PersonPortrait } from "@/components/site/PersonPortrait";
 import { PEOPLE } from "@/lib/content";
@@ -118,49 +117,77 @@ function AboutPage() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-24 bg-navy py-24 text-white">
-        <div className="container-x grid gap-12 lg:grid-cols-2">
-          <div>
+      <section id="contact" className="scroll-mt-24 bg-[#0B0F14] py-24 text-white">
+        <div className="container-x">
+          <div className="max-w-2xl">
             <p className="eyebrow mb-4">Contact</p>
             <h2 className="!text-gold">Let's Talk.</h2>
-            <p className="mt-5 max-w-md text-white/75">
+            <p className="mt-5 text-white/70">
               Founders, investors, and partners - start with the relevant desk and a senior partner
               will respond within 24–48 business hours.
             </p>
-            <ul className="mt-8 space-y-4 text-white/85">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 text-gold" />
-                GS Road, Guwahati, Assam 781005
-              </li>
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-5 w-5 text-gold" />
-                <a
-                  href="mailto:info@brahmaputracapital.com"
-                  className="transition-colors hover:text-gold"
-                >
-                  info@brahmaputracapital.com
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-5 w-5 text-gold" />
-                +91 361 000 0000
-              </li>
-            </ul>
           </div>
-          <div className="rounded-2xl border border-gold/40 bg-admiral p-8">
-            <p className="eyebrow mb-4">Choose a Desk</p>
-            <div className="flex flex-col gap-3">
-              <Link to="/msmes" className="btn-gold">
-                Capital for Businesses
-              </Link>
-              <Link to="/investors" className="btn-outline">
-                Investor Desk
-              </Link>
+
+          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-none border border-white/10 bg-white/10 lg:grid-cols-12">
+            <div className="bg-[#121821] p-7 md:p-10 lg:col-span-5">
+              <p className="font-terminal text-[11px] uppercase tracking-[0.14em] text-gold">
+                01 // GUWAHATI DESK
+              </p>
+              <h3 className="mt-4 font-sans !text-2xl font-semibold tracking-tight !text-white">
+                Registered Office
+              </h3>
+              <address className="mt-5 font-sans text-base not-italic leading-relaxed text-[#E6EDF3]">
+                58, Jayanagar Rd, Jaya Nagar
+                <br />
+                Six Mile, Guwahati
+                <br />
+                Assam 781022, India
+              </address>
+
+              <dl className="mt-8">
+                <div className="flex items-start justify-between gap-4 border-t border-white/10 py-4">
+                  <dt className="font-terminal text-[11px] uppercase tracking-[0.14em] text-white/50">
+                    EMAIL
+                  </dt>
+                  <dd className="text-right font-sans text-sm text-[#E6EDF3]">
+                    <a
+                      href="mailto:info@brahmaputracapital.com"
+                      className="transition-colors hover:text-gold"
+                    >
+                      info@brahmaputracapital.com
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-4 border-t border-white/10 py-4">
+                  <dt className="font-terminal text-[11px] uppercase tracking-[0.14em] text-white/50">
+                    PROTOCOL
+                  </dt>
+                  <dd className="text-right font-sans text-sm text-[#E6EDF3]">
+                    By Prior Appointment Only
+                  </dd>
+                </div>
+              </dl>
+
+              <a
+                href="https://maps.app.goo.gl/RtSvE3Sh1B6F772p9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 font-terminal text-[11px] uppercase tracking-[0.14em] text-gold transition-colors hover:text-[#E6EDF3]"
+              >
+                {"Open in Google Maps ->"}
+              </a>
             </div>
-            <p className="mt-6 text-xs leading-relaxed text-white/60">
-              All engagement is private and conducted offline. Nothing on this website is an offer
-              or solicitation.
-            </p>
+
+            <div className="bg-[#121821] lg:col-span-7">
+              <iframe
+                title="Map of Brahmaputra Capital office in Guwahati"
+                src="https://maps.google.com/maps?q=58%2C%20Jayanagar%20Rd%2C%20Jaya%20Nagar%2C%20Six%20Mile%2C%20Guwahati%2C%20Assam%20781022&output=embed"
+                className="h-[320px] min-h-[320px] w-full opacity-85 transition-opacity duration-300 hover:opacity-100 lg:h-full"
+                style={{ filter: "grayscale(100%) invert(92%) contrast(88%)" }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
         </div>
       </section>
